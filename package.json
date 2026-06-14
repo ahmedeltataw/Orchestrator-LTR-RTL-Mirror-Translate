@@ -1,0 +1,57 @@
+{
+  "name": "ltr_rtl",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "doc",
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "typecheck": "tsc --noEmit",
+    "dev": "vite",
+    "build": "node build.js",
+    "build:plugin": "node -e \"process.env.BUILD_TARGET='plugin'; require('vite').build({mode:'plugin'})\"",
+    "build:ui": "node -e \"process.env.BUILD_TARGET='ui'; require('vite').build()\"",
+    "watch:ui": "node -e \"process.env.BUILD_TARGET='ui'; require('vite').build({watch:{}})\""
+  },
+  "keywords": [],
+  "author": "Figma LTR ↔ RTL Plugin Team",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@babel/plugin-transform-optional-catch-binding": "^7.29.7",
+    "@babel/preset-env": "^7.29.7",
+    "@figma/plugin-typings": "^1.127.0",
+    "@types/jest": "^30.0.0",
+    "@types/react": "^19.2.15",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^4.7.0",
+    "babel-loader": "^10.1.1",
+    "jest": "^30.4.2",
+    "ts-jest": "^29.4.11",
+    "typescript": "^6.0.3",
+    "vite": "^5.4.21",
+    "vite-plugin-singlefile": "^2.3.3"
+  },
+  "dependencies": {
+    "@radix-ui/react-collapsible": "^1.1.12",
+    "@radix-ui/react-scroll-area": "^1.2.10",
+    "@radix-ui/react-select": "^2.2.6",
+    "@radix-ui/react-slot": "^1.2.4",
+    "@radix-ui/react-switch": "^1.2.6",
+    "@radix-ui/react-toast": "^1.2.15",
+    "@tailwindcss/vite": "^4.3.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.40.0",
+    "lucide-react": "^1.17.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "tailwind-merge": "^3.6.0",
+    "tailwindcss": "^4.3.0"
+  }
+}
