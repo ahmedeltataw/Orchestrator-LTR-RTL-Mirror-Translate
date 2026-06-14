@@ -55,7 +55,7 @@ npm run build
 ### Step 2: Add to Figma
 
 1. Open **Figma** → go to **Menu** (top-left) → **Plugins** → **Manage Plugins**
-2. Click the **"+"** button (or "Create your own plugin" / "Link existing plugin")
+2. Click **Create your own plugin** → **Link existing plugin**
 3. **Browse** to the folder you built above — select the `manifest.json` file
 4. The plugin should appear: **"Orchestrator — LTR ↔ RTL Mirror & Translate"**
 
@@ -72,13 +72,14 @@ npm run build
 
 ### Step 4: First-Time Setup (API Keys)
 
-The plugin uses AI translation via a **Cloudflare Workers proxy**. To use translation:
+The plugin uses AI translation via a **Cloudflare Workers proxy**:
 
-1. **Open the plugin** settings by clicking the ⚙️ (gear) icon
-2. **Enter the proxy URL** and **API key** provided by the project maintainer
-3. The plugin will save these settings automatically via `figma.clientStorage`
+1. **Open the plugin** settings by clicking the ⚙️ (gear) icon on the top-right
+2. **Enter the proxy URL** and **API key** (ask the project maintainer for these)
+3. The plugin will save these automatically via `figma.clientStorage`
+4. You'll see a green **"Ready"** badge once connected
 
-> 🔒 **Security:** API keys are stored locally in Figma's clientStorage — never in the code.
+> 🔒 **Security:** API keys are stored locally in Figma's `clientStorage` — never hardcoded or sent to third parties directly. All translation requests go through the proxy.
 
 ---
 
@@ -117,11 +118,18 @@ The plugin uses AI translation via a **Cloudflare Workers proxy**. To use transl
 
 ## 🖼️ Screenshots
 
-| Before | After |
-|--------|-------|
-| *[Add screenshot of LTR layout with English text]* | *[Add screenshot of mirrored RTL layout with Arabic text]* |
+<table>
+  <tr>
+    <th>RTL (Arabic) — Before</th>
+    <th>LTR (English) — After</th>
+  </tr>
+  <tr>
+    <td><img src="screenshots/before.png" alt="RTL Arabic interface before transformation" width="300"/></td>
+    <td><img src="screenshots/after.png" alt="LTR English interface after transformation" width="300"/></td>
+  </tr>
+</table>
 
-> 📸 **Coming soon:** Actual screenshots of the plugin in action. Feel free to contribute!
+> The plugin reverses layout direction, flips auto-layout, mirrors constraints & effects, and translates all text content from Arabic → English (RTL → LTR) or vice versa.
 
 ---
 
@@ -166,7 +174,7 @@ The plugin uses AI translation via a **Cloudflare Workers proxy**. To use transl
 │
 ├── 📂 tests/                    # Test suite (212+ tests)
 ├── 📂 assets/                   # Plugin icon
-├── 📂 dist/                     # Build output (gitignored)
+├── 📂 screenshots/              # Before/after examples
 │
 ├── .env.example                 # Environment template
 ├── .gitignore
